@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ UPDATE: change the title to match this property -->
+  <title>142 Ridgecrest Manor, Atlanta | Real McCoy Realty Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:      #1B2A6B;
+      --navy-dark: #111C4E;
+      --navy-deep: #0C1235;
+      --gold:      #B8972E;
+      --gold-light:#D4B45A;
+      --white:     #FFFFFF;
+      --off-white: #F7F6F2;
+      --gray:      #8A8A8A;
+      --light-gray:#E8E8E6;
+      --text-dark: #1A1A2E;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:18px; }
+    body { font-family:'Lato',sans-serif; background:var(--off-white); color:var(--text-dark); }
+
+    /* NAV */
+    nav { display:flex; justify-content:space-between; align-items:center; padding:0 3rem; height:76px; background:var(--navy-deep); border-bottom:2px solid var(--gold); }
+    .nav-logo { display:flex; align-items:center; gap:0.8rem; text-decoration:none; }
+    .nav-logo-main { font-family:'EB Garamond',serif; font-size:1.2rem; color:var(--gold-light); letter-spacing:0.05em; display:block; }
+    .nav-logo-sub  { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.4); display:block; }
+    .back-link { color:rgba(255,255,255,0.6); text-decoration:none; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; display:flex; align-items:center; gap:0.4rem; transition:color 0.2s; }
+    .back-link:hover { color:var(--gold-light); }
+
+    /* HERO PHOTO */
+    /* ✏️ TO ADD YOUR PHOTO: change the background-image URL below */
+    .listing-hero {
+      height: 520px;
+      background-color: var(--navy);
+      background-image: url('photos/listing-1-main.jpg'); /* ✏️ YOUR MAIN PHOTO PATH */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+    .listing-hero-overlay { position:absolute; inset:0; background:linear-gradient(to top,rgba(12,18,53,0.7) 0%,rgba(12,18,53,0.1) 60%); }
+    .listing-hero-info { position:absolute; bottom:2.5rem; left:3rem; right:3rem; }
+    .listing-badge { display:inline-block; background:var(--gold); color:var(--navy-deep); font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; padding:0.3rem 0.8rem; margin-bottom:0.8rem; }
+    .listing-hero-price { font-family:'EB Garamond',serif; font-size:3rem; color:var(--white); font-weight:400; line-height:1; margin-bottom:0.4rem; }
+    .listing-hero-address { font-size:1.1rem; color:rgba(255,255,255,0.85); }
+
+    /* PHOTO GRID */
+    /* ✏️ Add more photos by duplicating <div class="photo-thumb"> items */
+    .photo-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; background:var(--light-gray); }
+    .photo-thumb {
+      height:160px;
+      background-color:var(--navy-dark);
+      background-size:cover;
+      background-position:center;
+      cursor:pointer;
+      transition:opacity 0.2s;
+    }
+    .photo-thumb:hover { opacity:0.85; }
+    /* ✏️ Set each thumbnail to a different photo */
+    .photo-thumb:nth-child(1) { background-image:url('photos/listing-1-photo-1.jpg'); } /* ✏️ */
+    .photo-thumb:nth-child(2) { background-image:url('photos/listing-1-photo-2.jpg'); } /* ✏️ */
+    .photo-thumb:nth-child(3) { background-image:url('photos/listing-1-photo-3.jpg'); } /* ✏️ */
+    .photo-thumb:nth-child(4) { background-image:url('photos/listing-1-photo-4.jpg'); } /* ✏️ */
+
+    /* DETAIL LAYOUT */
+    .detail-layout { display:grid; grid-template-columns:1fr 380px; gap:3rem; padding:3rem; max-width:1200px; margin:0 auto; }
+
+    /* KEY FACTS BAR */
+    .facts-bar { display:flex; gap:2rem; flex-wrap:wrap; padding:1.5rem 0; border-bottom:1px solid var(--light-gray); margin-bottom:2rem; }
+    .fact { display:flex; flex-direction:column; }
+    .fact-value { font-family:'EB Garamond',serif; font-size:1.4rem; color:var(--navy); }
+    .fact-label { font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gray); margin-top:0.15rem; }
+
+    /* DESCRIPTION */
+    .listing-section-title { font-family:'EB Garamond',serif; font-size:1.4rem; color:var(--navy-dark); font-weight:400; margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:2px solid var(--gold); display:inline-block; }
+    .listing-description { font-size:0.95rem; color:#444; line-height:1.9; font-weight:300; margin-bottom:2rem; }
+
+    /* FEATURES LIST */
+    .features-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem 2rem; margin-bottom:2rem; }
+    .feature-item { display:flex; align-items:center; gap:0.6rem; font-size:0.88rem; color:var(--text-dark); padding:0.35rem 0; border-bottom:0.5px solid var(--light-gray); }
+    .feature-dot { width:6px; height:6px; background:var(--gold); transform:rotate(45deg); flex-shrink:0; }
+
+    /* SIDEBAR CONTACT CARD */
+    .contact-card { background:var(--navy-deep); padding:2rem; border-top:3px solid var(--gold); position:sticky; top:20px; }
+    .agent-name  { font-family:'EB Garamond',serif; font-size:1.3rem; color:var(--white); margin-bottom:0.2rem; }
+    .agent-title { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-light); margin-bottom:1.5rem; }
+    .contact-card form .form-group { margin-bottom:0.9rem; }
+    .contact-card form label { display:block; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold-light); margin-bottom:0.4rem; font-weight:700; }
+    .contact-card form input,
+    .contact-card form textarea { width:100%; background:rgba(255,255,255,0.07); border:1px solid rgba(184,151,46,0.25); color:var(--white); padding:0.7rem 0.85rem; font-family:'Lato',sans-serif; font-size:0.9rem; font-weight:300; outline:none; border-radius:2px; transition:border-color 0.2s; }
+    .contact-card form input:focus,
+    .contact-card form textarea:focus { border-color:var(--gold); }
+    .contact-card form input::placeholder,
+    .contact-card form textarea::placeholder { color:rgba(255,255,255,0.2); }
+    .contact-card form textarea { resize:vertical; min-height:80px; }
+    .contact-card form button { width:100%; background:var(--gold); color:var(--navy-deep); padding:0.9rem; font-family:'Lato',sans-serif; font-size:0.76rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; border:none; border-radius:2px; cursor:pointer; margin-top:0.5rem; transition:background 0.2s; }
+    .contact-card form button:hover { background:var(--gold-light); }
+    .divider { border:none; border-top:1px solid rgba(184,151,46,0.15); margin:1.5rem 0; }
+    .agent-phone { display:block; text-align:center; color:var(--gold-light); font-size:0.85rem; text-decoration:none; margin-top:0.8rem; }
+    .agent-phone:hover { color:var(--white); }
+
+    /* FOOTER */
+    footer { background:var(--navy-deep); border-top:2px solid var(--gold); padding:2rem 3rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:4rem; }
+    .footer-name { font-family:'EB Garamond',serif; font-size:1.05rem; color:var(--gold-light); display:block; }
+    .footer-sub  { font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,255,255,0.3); display:block; }
+    .footer-copy { font-size:0.7rem; color:rgba(255,255,255,0.28); }
+
+    @media (max-width:900px) {
+      nav { padding:0 1.5rem; }
+      .listing-hero { height:300px; }
+      .listing-hero-info { left:1.5rem; right:1.5rem; bottom:1.5rem; }
+      .listing-hero-price { font-size:2rem; }
+      .photo-grid { grid-template-columns:repeat(2,1fr); }
+      .detail-layout { grid-template-columns:1fr; padding:1.5rem; }
+      .contact-card { position:static; }
+      footer { flex-direction:column; align-items:flex-start; padding:2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div>
+      <span class="nav-logo-main">Real McCoy</span>
+      <span class="nav-logo-sub">Realty Consultants</span>
+    </div>
+  </a>
+  <a href="index.html#listings" class="back-link">&larr; Back to Listings</a>
+</nav>
+
+<!-- ✏️ HERO: update badge, price, and address -->
+<div class="listing-hero">
+  <div class="listing-hero-overlay"></div>
+  <div class="listing-hero-info">
+    <div class="listing-badge">New Listing</div>           <!-- ✏️ badge -->
+    <div class="listing-hero-price">$3,450,000</div>       <!-- ✏️ price -->
+    <div class="listing-hero-address">142 Ridgecrest Manor, Atlanta, GA 30327</div> <!-- ✏️ full address -->
+  </div>
+</div>
+
+<!-- ✏️ PHOTO GRID: add/remove photo-thumb divs, update background-image URLs in the CSS above -->
+<div class="photo-grid">
+  <div class="photo-thumb"></div>
+  <div class="photo-thumb"></div>
+  <div class="photo-thumb"></div>
+  <div class="photo-thumb"></div>
+</div>
+
+<div class="detail-layout">
+  <div>
+    <!-- ✏️ KEY FACTS: update beds, baths, sqft, year, garage, lot -->
+    <div class="facts-bar">
+      <div class="fact"><span class="fact-value">5</span><span class="fact-label">Bedrooms</span></div>       <!-- ✏️ -->
+      <div class="fact"><span class="fact-value">5.5</span><span class="fact-label">Bathrooms</span></div>     <!-- ✏️ -->
+      <div class="fact"><span class="fact-value">6,200</span><span class="fact-label">Sq Ft</span></div>       <!-- ✏️ -->
+      <div class="fact"><span class="fact-value">2018</span><span class="fact-label">Year Built</span></div>   <!-- ✏️ -->
+      <div class="fact"><span class="fact-value">3-Car</span><span class="fact-label">Garage</span></div>      <!-- ✏️ -->
+      <div class="fact"><span class="fact-value">0.8 ac</span><span class="fact-label">Lot Size</span></div>   <!-- ✏️ -->
+    </div>
+
+    <h2 class="listing-section-title">About This Home</h2>
+    <!-- ✏️ DESCRIPTION: replace with your property description -->
+    <p class="listing-description">
+      Welcome to 142 Ridgecrest Manor — an exceptional estate nestled in one of Atlanta's most coveted neighborhoods. This stunning residence offers a seamless blend of timeless architecture and modern luxury, with soaring ceilings, wide-plank hardwood floors, and designer finishes throughout.
+
+      The chef's kitchen features Thermador appliances, custom cabinetry, and a generous island that opens to a sun-drenched family room. The primary suite is a true retreat, offering spa-like amenities and serene views of the private backyard. Four additional bedroom suites provide ample space for family and guests.
+
+      Outdoors, enjoy a resort-style pool, covered entertaining terrace, and professionally landscaped grounds — all within minutes of top-rated schools, fine dining, and luxury shopping.
+    </p>
+
+    <h2 class="listing-section-title">Features &amp; Highlights</h2>
+    <!-- ✏️ FEATURES: update or add features as needed -->
+    <div class="features-grid">
+      <div class="feature-item"><span class="feature-dot"></span>Chef&rsquo;s kitchen with Thermador appliances</div>
+      <div class="feature-item"><span class="feature-dot"></span>Primary suite with spa bath</div>
+      <div class="feature-item"><span class="feature-dot"></span>Resort-style pool &amp; spa</div>
+      <div class="feature-item"><span class="feature-dot"></span>3-car garage with epoxy floors</div>
+      <div class="feature-item"><span class="feature-dot"></span>Home theater &amp; wine cellar</div>
+      <div class="feature-item"><span class="feature-dot"></span>4-zone smart home system</div>
+      <div class="feature-item"><span class="feature-dot"></span>Covered outdoor kitchen</div>
+      <div class="feature-item"><span class="feature-dot"></span>Top-rated school district</div>
+      <div class="feature-item"><span class="feature-dot"></span>Whole-home generator</div>
+      <div class="feature-item"><span class="feature-dot"></span>Gated community with 24hr security</div>
+      <!-- ✏️ PASTE MORE FEATURES HERE if needed -->
+    </div>
+  </div>
+
+  <!-- SIDEBAR CONTACT FORM -->
+  <div>
+    <div class="contact-card">
+      <div class="agent-name">Stephanie Klan</div>           <!-- ✏️ your name -->
+      <div class="agent-title">Real McCoy Realty Consultants</div>
+      <form name="listing-inquiry" method="POST" data-netlify="true" action="/thank-you">
+        <input type="hidden" name="form-name" value="listing-inquiry" />
+        <!-- ✏️ This hidden field passes the property address with every form submission -->
+        <input type="hidden" name="property" value="142 Ridgecrest Manor, Atlanta, GA" />
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" name="name" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" name="phone" placeholder="(404) 000-0000" />
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea name="message" placeholder="I&rsquo;d like to schedule a showing&hellip;"></textarea>
+        </div>
+        <button type="submit">Request a Showing &rarr;</button>
+      </form>
+      <hr class="divider" />
+      <a href="tel:+14040000000" class="agent-phone">&#9990; (404) 000-0000</a> <!-- ✏️ your phone number -->
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>
+    <span class="footer-name">Real McCoy Realty Consultants</span>
+    <span class="footer-sub">Licensed Real Estate Broker &nbsp;&middot;&nbsp; Georgia</span>
+  </div>
+  <div class="footer-copy">&copy; 2026 Real McCoy Realty Consultants.</div>
+</footer>
+
+</body>
+</html>
